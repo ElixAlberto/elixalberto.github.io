@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1113);--soft:light-dark(#f3f4f5,#181b1e);--ink:light-dark(#14171a,#eceff1);--mut:light-dark(#5a636b,#9ca5ad);--line:light-dark(#dde1e4,#2b3035);--red:light-dark(#d8241a,#ff4b3e);--d:"Archivo","Arial Narrow",system-ui,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#fdfcfb,#100f0e);--soft:light-dark(#f4f2ef,#1a1816);--ink:light-dark(#191512,#efebe7);--mut:light-dark(#5f5751,#a59d96);--line:light-dark(#e2ddd8,#2e2a27);--red:light-dark(#d8241a,#ff4b3e);--d:"Archivo","Arial Narrow",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
@@ -27,6 +27,8 @@ section{padding-block:72px;border-top:1px solid var(--line)}
 .k{font-size:13px;color:var(--red);font-weight:600}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 @media(max-width:760px){.head{grid-template-columns:1fr}section{padding-block:52px}}
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -36,8 +38,8 @@ section{padding-block:72px;border-top:1px solid var(--line)}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .w{display:flex;gap:20px;align-items:center;height:56px;overflow-x:auto}
 nav b{font-family:var(--d);font-stretch:80%;font-size:20px;margin-right:auto;white-space:nowrap}
-nav a{text-decoration:none;font-size:14px;color:var(--mut);white-space:nowrap}
-nav a:hover{color:var(--red)}
+nav a{text-decoration:none;font-size:14px;color:var(--mut);white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;transition:color .15s ease}
+@media (hover:hover) and (pointer:fine){nav a:hover{color:var(--red)}}
 @media(max-width:600px){nav b{display:none}}
 </style>
 <nav><div class="w"><b>Elix Alberto</b><a href="#liderazgo">Liderazgo</a><a href="#proyectos">Proyectos</a><a href="#contenido">Contenido</a><a href="#formacion">Formación</a><a href="#contacto" style="color:var(--red);font-weight:600">Contacto</a></div></nav>
@@ -49,14 +51,18 @@ nav a:hover{color:var(--red)}
 .role{font-family:var(--d);font-stretch:105%;font-size:clamp(18px,2vw,22px);font-weight:500;margin:22px 0 14px}
 .lead{color:var(--mut);max-width:58ch}
 .cargos{display:grid;gap:10px;margin-top:28px}
-.cargos div{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;padding:14px 16px;background:var(--soft);border-left:3px solid var(--red)}
+.cargos div{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;padding:14px 16px;background:var(--soft)}
+.cargos strong::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);margin-right:10px;vertical-align:middle}
 .cargos strong{font-family:var(--d);font-stretch:90%;font-size:19px}
 .cargos span{color:var(--mut);font-size:14px}
-.hero figure{margin:0;position:relative}
+.hero figure{margin:0;position:relative;animation:rise 600ms var(--ease-out) both 180ms}
+.hero>div>*{animation:rise 500ms var(--ease-out) both}
+.hero>div>*:nth-child(2){animation-delay:60ms}.hero>div>*:nth-child(3){animation-delay:120ms}.hero>div>*:nth-child(4){animation-delay:180ms}.hero>div>*:nth-child(n+5){animation-delay:240ms}
 .hero figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .hero figcaption{font-size:13px;color:var(--mut);margin-top:8px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--ink);transition:transform 160ms var(--ease-out)}
+.btn:active{transform:scale(.97)}
 .btn.p{background:var(--red);border-color:var(--red);color:#fff}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:28px}.hero figure{order:-1}.hero figure img{aspect-ratio:3/2}}
 </style>
@@ -142,10 +148,11 @@ nav a:hover{color:var(--red)}
 .mas{columns:4 220px;column-gap:10px}
 .mas button,.cat button{all:unset;cursor:zoom-in;display:block}
 .mas button{margin-bottom:10px;break-inside:avoid;overflow:hidden}
-.mas img{width:100%;height:auto;transition:transform .35s}
-.mas button:hover img,.mas button:focus-visible img{transform:scale(1.03)}
+.mas img{width:100%;height:auto;transition:transform 250ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.mas button:hover img{transform:scale(1.03)}}
+.mas button:active img{transform:scale(.98)}
 .mas button:focus-visible,.cat button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-h4.sub{margin-top:48px}
+.sub{margin-top:48px}
 .cat{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
 .cat button{flex:0 0 clamp(150px,22vw,220px);scroll-snap-align:start}
 .cat img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line)}
@@ -161,7 +168,7 @@ h4.sub{margin-top:48px}
   <div class="head"><h2>Contenido</h2><p>Fotografía y piezas para redes. Documento los robots y máquinas del laboratorio para Vanguard UPC, cuya cuenta de Instagram administro, y cubro eventos. Toque cualquier foto para verla completa.</p></div>
   <div class="kit"><span><b>Sony α7C II</b> · full frame</span><span><b>24 mm f/1.8</b></span><span><b>85 mm f/1.8</b></span><span><b>28–70 mm f/3.5–5.6</b></span><span>Fotografío desde 2025</span></div>
   <div class="mas"><button data-src="fotografia/img/kr6-2.jpg" data-cap="Brazo KUKA posicionando la pinza"><img src="fotografia/img/kr6-2.jpg" alt="Brazo KUKA posicionando la pinza" loading="lazy"></button><button data-src="fotografia/img/kr60.jpg" data-cap="Brazo industrial KUKA"><img src="fotografia/img/kr60.jpg" alt="Brazo industrial KUKA" loading="lazy"></button><button data-src="fotografia/img/nao.jpg" data-cap="Robot humanoide NAO"><img src="fotografia/img/nao.jpg" alt="Robot humanoide NAO" loading="lazy"></button><button data-src="fotografia/img/delta-1.jpg" data-cap="Robot Delta en su celda"><img src="fotografia/img/delta-1.jpg" alt="Robot Delta en su celda" loading="lazy"></button><button data-src="fotografia/img/kr6-1.jpg" data-cap="Brazo KUKA con el control portátil"><img src="fotografia/img/kr6-1.jpg" alt="Brazo KUKA con el control portátil" loading="lazy"></button><button data-src="fotografia/img/go2.jpg" data-cap="Perro robot Unitree Go2"><img src="fotografia/img/go2.jpg" alt="Perro robot Unitree Go2" loading="lazy"></button><button data-src="fotografia/img/delta-3.jpg" data-cap="Ventosa del robot Delta"><img src="fotografia/img/delta-3.jpg" alt="Ventosa del robot Delta" loading="lazy"></button><button data-src="fotografia/img/scara.jpg" data-cap="Robot SCARA junto a la faja"><img src="fotografia/img/scara.jpg" alt="Robot SCARA junto a la faja" loading="lazy"></button><button data-src="fotografia/img/cnc.jpg" data-cap="Fresadora CNC grabando una placa"><img src="fotografia/img/cnc.jpg" alt="Fresadora CNC grabando una placa" loading="lazy"></button><button data-src="fotografia/img/kr6-3.jpg" data-cap="Brazo KUKA de perfil"><img src="fotografia/img/kr6-3.jpg" alt="Brazo KUKA de perfil" loading="lazy"></button><button data-src="fotografia/img/robotino.jpg" data-cap="Robot móvil Robotino"><img src="fotografia/img/robotino.jpg" alt="Robot móvil Robotino" loading="lazy"></button><button data-src="fotografia/img/delta-2.jpg" data-cap="Reflejos sobre la mesa de acero"><img src="fotografia/img/delta-2.jpg" alt="Reflejos sobre la mesa de acero" loading="lazy"></button><button data-src="fotografia/img/kr6-4.jpg" data-cap="Pinza sobre el portaherramientas"><img src="fotografia/img/kr6-4.jpg" alt="Pinza sobre el portaherramientas" loading="lazy"></button><button data-src="fotografia/img/prusa.jpg" data-cap="Impresora 3D en su cabina"><img src="fotografia/img/prusa.jpg" alt="Impresora 3D en su cabina" loading="lazy"></button><button data-src="fotografia/img/delta-4.jpg" data-cap="Robot Delta frente a la ventana"><img src="fotografia/img/delta-4.jpg" alt="Robot Delta frente a la ventana" loading="lazy"></button><button data-src="fotografia/img/kr6-5.jpg" data-cap="Pinza tomando la herramienta"><img src="fotografia/img/kr6-5.jpg" alt="Pinza tomando la herramienta" loading="lazy"></button></div>
-  <h4 class="sub">Publicado: Catálogo de Robots Vanguard UPC 2026</h4>
+  <h3 class="hx sub">Publicado: Catálogo de Robots Vanguard UPC 2026</h3>
   <div class="cat"><button data-src="fotografia/img/cat-1.jpg" data-cap="Catálogo · Portada"><img src="fotografia/img/cat-1.jpg" alt="Catálogo de Robots Vanguard UPC, Portada" loading="lazy"><span>Portada</span></button><button data-src="fotografia/img/cat-2.jpg" data-cap="Catálogo · NAO V6"><img src="fotografia/img/cat-2.jpg" alt="Catálogo de Robots Vanguard UPC, NAO V6" loading="lazy"><span>NAO V6</span></button><button data-src="fotografia/img/cat-3.jpg" data-cap="Catálogo · KUKA KR 60"><img src="fotografia/img/cat-3.jpg" alt="Catálogo de Robots Vanguard UPC, KUKA KR 60" loading="lazy"><span>KUKA KR 60</span></button><button data-src="fotografia/img/cat-4.jpg" data-cap="Catálogo · Robotino"><img src="fotografia/img/cat-4.jpg" alt="Catálogo de Robots Vanguard UPC, Robotino" loading="lazy"><span>Robotino</span></button><button data-src="fotografia/img/cat-5.jpg" data-cap="Catálogo · CNC"><img src="fotografia/img/cat-5.jpg" alt="Catálogo de Robots Vanguard UPC, CNC" loading="lazy"><span>CNC</span></button><button data-src="fotografia/img/cat-6.jpg" data-cap="Catálogo · Prusa MK4S"><img src="fotografia/img/cat-6.jpg" alt="Catálogo de Robots Vanguard UPC, Prusa MK4S" loading="lazy"><span>Prusa MK4S</span></button><button data-src="fotografia/img/cat-7.jpg" data-cap="Catálogo · KUKA KR 6"><img src="fotografia/img/cat-7.jpg" alt="Catálogo de Robots Vanguard UPC, KUKA KR 6" loading="lazy"><span>KUKA KR 6</span></button><button data-src="fotografia/img/cat-8.jpg" data-cap="Catálogo · Unitree Go2"><img src="fotografia/img/cat-8.jpg" alt="Catálogo de Robots Vanguard UPC, Unitree Go2" loading="lazy"><span>Unitree Go2</span></button><button data-src="fotografia/img/cat-9.jpg" data-cap="Catálogo · Robot Delta"><img src="fotografia/img/cat-9.jpg" alt="Catálogo de Robots Vanguard UPC, Robot Delta" loading="lazy"><span>Robot Delta</span></button><button data-src="fotografia/img/cat-10.jpg" data-cap="Catálogo · Unitree G1"><img src="fotografia/img/cat-10.jpg" alt="Catálogo de Robots Vanguard UPC, Unitree G1" loading="lazy"><span>Unitree G1</span></button><button data-src="fotografia/img/cat-11.jpg" data-cap="Catálogo · KUKA KMR iiwa"><img src="fotografia/img/cat-11.jpg" alt="Catálogo de Robots Vanguard UPC, KUKA KMR iiwa" loading="lazy"><span>KUKA KMR iiwa</span></button><button data-src="fotografia/img/cat-12.jpg" data-cap="Catálogo · KUKA SCARA"><img src="fotografia/img/cat-12.jpg" alt="Catálogo de Robots Vanguard UPC, KUKA SCARA" loading="lazy"><span>KUKA SCARA</span></button><button data-src="fotografia/img/nao-post.jpg" data-cap="Publicación de Instagram · Vanguard UPC"><img src="fotografia/img/nao-post.jpg" alt="Publicación de Instagram con dos robots NAO" loading="lazy"><span>Post de Instagram</span></button></div>
 </div></section>
 
@@ -175,23 +182,23 @@ h4.sub{margin-top:48px}
 .tl p{color:var(--mut);font-size:15px}
 .skills{display:flex;flex-wrap:wrap;gap:8px}
 .skills span{padding:7px 12px;background:var(--soft);font-size:14px}
-h4{font-family:var(--d);font-size:22px;font-stretch:90%;margin:0 0 18px;text-transform:uppercase}
+.hx{font-family:var(--d);font-size:22px;font-stretch:90%;margin:0 0 18px;text-transform:uppercase}
 @media(max-width:860px){.two{grid-template-columns:1fr}.tl article{grid-template-columns:1fr;gap:4px}}
 </style>
 <section id="formacion"><div class="w">
   <div class="head"><h2>Formación y experiencia</h2><p>Una base académica con beca y años de práctica en taller, donde aprendí a diagnosticar, desarmar y trabajar con seguridad.</p></div>
   <div class="two">
-    <div><h4>Educación</h4><div class="tl">
+    <div><h3 class="hx">Educación</h3><div class="tl">
       <article><time>2025 – 2030</time><div><h3>Ingeniería Electrónica · UPC</h3><p>Universidad Peruana de Ciencias Aplicadas, con beca integral. Ganador de una competencia de robótica.</p></div></article>
       <article><time>2020 – 2024</time><div><h3>I.E. Fe y Alegría 05 Calasanz</h3><p>Especialidad técnica de Electrónica. Apoyo en el taller del colegio: armado de circuitos, revisión de fallas y uso de instrumentos de medición con mis compañeros.</p></div></article>
     </div>
-    <h4 style="margin-top:36px">Experiencia</h4><div class="tl">
+    <h3 class="hx" style="margin-top:36px">Experiencia</h3><div class="tl">
       <article><time>2020 – actualidad</time><div><h3>Asistente de Taller · Maza Mecatronic SAC</h3><p>Taller de camiones y carga pesada; en planilla desde enero de 2026. Escaneo y diagnóstico de fallas, desmontaje de motores y embragues, y calibración de motores.</p></div></article>
     </div></div>
-    <div><h4>Aptitudes</h4><div class="skills">
+    <div><h3 class="hx">Aptitudes</h3><div class="skills">
       <span>Liderazgo</span><span>Trabajo en equipo</span><span>Resolución de problemas</span><span>Pensamiento creativo</span><span>Pensamiento de diseño</span><span>Robótica</span><span>Diseño de circuitos</span><span>Montaje de circuitos</span><span>Diseño de PCB</span><span>ESP32 y Arduino</span><span>Control numérico (CNC)</span><span>Impresión 3D</span><span>Fusion 360</span><span>Soporte técnico y reparación de computadoras</span><span>Redes y telecomunicaciones</span><span>Fotografía</span><span>Redes sociales</span>
     </div>
-    <h4 style="margin-top:36px">Equipos que he operado</h4><div class="skills"><span>Brazo industrial KUKA</span><span>Robot humanoide NAO</span><span>Fresadora CNC</span><span>Impresoras 3D Prusa y Elegoo</span><span>Escáner de diagnóstico automotriz</span></div>
+    <h3 class="hx" style="margin-top:36px">Equipos que he operado</h3><div class="skills"><span>Brazo industrial KUKA</span><span>Robot humanoide NAO</span><span>Fresadora CNC</span><span>Impresoras 3D Prusa y Elegoo</span><span>Escáner de diagnóstico automotriz</span></div>
     </div>
   </div>
 </div></section>
@@ -202,7 +209,7 @@ h4{font-family:var(--d);font-size:22px;font-stretch:90%;margin:0 0 18px;text-tra
 .ct div{padding:18px;border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
 .ct small{font-size:13px;color:var(--mut)}
 .ct a{font-family:var(--d);font-stretch:90%;font-size:18px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
-.ct a:hover{color:var(--red)}
+@media (hover:hover) and (pointer:fine){.ct a:hover{color:var(--red)}}
 footer{padding-block:28px;font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
 @media(max-width:1000px){.ct{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.ct{grid-template-columns:1fr}}
