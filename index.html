@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elix Alberto · Perfil</title>
-<meta property="og:type" content="profile">
+<title>Elix Alberto Maza Encinas</title>
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://elixalberto.github.io/">
-<meta property="og:title" content="Elix Alberto Maza Encinas · Perfil">
+<meta property="og:title" content="Elix Alberto Maza Encinas">
 <meta property="og:description" content="Estudiante de Ingeniería Electrónica en la UPC. Director de Circuitos y Sistemas en Vanguard UPC y ex Director de Eventos de IEEE CAS UPC.">
 <meta property="og:image" content="https://elixalberto.github.io/img/kuka.jpg">
 <meta name="description" content="Estudiante de Ingeniería Electrónica en la UPC. Director de Circuitos y Sistemas en Vanguard UPC y ex Director de Eventos de IEEE CAS UPC.">
@@ -38,9 +38,9 @@ nav .w{display:flex;gap:20px;align-items:center;height:56px;overflow-x:auto}
 nav b{font-family:var(--d);font-stretch:80%;font-size:20px;margin-right:auto;white-space:nowrap}
 nav a{text-decoration:none;font-size:14px;color:var(--mut);white-space:nowrap}
 nav a:hover{color:var(--red)}
-@media(max-width:600px){nav .links{display:none}}
+@media(max-width:600px){nav b{display:none}}
 </style>
-<nav><div class="w"><b>Elix Alberto</b><span class="links" style="display:contents"><a href="#liderazgo">Liderazgo</a><a href="#proyectos">Proyectos</a><a href="#formacion">Formación</a><a href="#fotografia">Fotografía</a></span><a href="#contacto" style="color:var(--red);font-weight:600">Contacto</a></div></nav>
+<nav><div class="w"><b>Elix Alberto</b><a href="#liderazgo">Liderazgo</a><a href="#proyectos">Proyectos</a><a href="#contenido">Contenido</a><a href="#formacion">Formación</a><a href="#contacto" style="color:var(--red);font-weight:600">Contacto</a></div></nav>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding-block:56px 64px}
@@ -136,6 +136,36 @@ nav a:hover{color:var(--red)}
 </div></section>
 
 <style>
+.kit{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.kit span{padding:7px 12px;background:var(--soft);font-size:14px}
+.kit b{font-family:var(--d);font-stretch:90%}
+.mas{columns:4 220px;column-gap:10px}
+.mas button,.cat button{all:unset;cursor:zoom-in;display:block}
+.mas button{margin-bottom:10px;break-inside:avoid;overflow:hidden}
+.mas img{width:100%;height:auto;transition:transform .35s}
+.mas button:hover img,.mas button:focus-visible img{transform:scale(1.03)}
+.mas button:focus-visible,.cat button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+h4.sub{margin-top:48px}
+.cat{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.cat button{flex:0 0 clamp(150px,22vw,220px);scroll-snap-align:start}
+.cat img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line)}
+.cat span{display:block;font-size:13px;color:var(--mut);margin-top:6px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,9,10,.95);display:grid;grid-template-rows:1fr auto;padding:56px 16px 16px}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;min-height:0}
+.lb .bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:#e8ebed;font-size:14px;padding-top:12px;align-items:center}
+.lb button{font:inherit;color:#e8ebed;background:none;border:1px solid #555;min-height:44px;padding:0 14px;cursor:pointer}
+.lb .x{position:absolute;top:8px;right:16px}
+</style>
+<section id="contenido"><div class="w">
+  <div class="head"><h2>Contenido</h2><p>Fotografía y piezas para redes. Documento los robots y máquinas del laboratorio para Vanguard UPC, cuya cuenta de Instagram administro, y cubro eventos. Toque cualquier foto para verla completa.</p></div>
+  <div class="kit"><span><b>Sony α7C II</b> · full frame</span><span><b>24 mm f/1.8</b></span><span><b>85 mm f/1.8</b></span><span><b>28–70 mm f/3.5–5.6</b></span><span>Fotografío desde 2025</span></div>
+  <div class="mas"><button data-src="fotografia/img/kr6-2.jpg" data-cap="Brazo KUKA posicionando la pinza"><img src="fotografia/img/kr6-2.jpg" alt="Brazo KUKA posicionando la pinza" loading="lazy"></button><button data-src="fotografia/img/kr60.jpg" data-cap="Brazo industrial KUKA"><img src="fotografia/img/kr60.jpg" alt="Brazo industrial KUKA" loading="lazy"></button><button data-src="fotografia/img/nao.jpg" data-cap="Robot humanoide NAO"><img src="fotografia/img/nao.jpg" alt="Robot humanoide NAO" loading="lazy"></button><button data-src="fotografia/img/delta-1.jpg" data-cap="Robot Delta en su celda"><img src="fotografia/img/delta-1.jpg" alt="Robot Delta en su celda" loading="lazy"></button><button data-src="fotografia/img/kr6-1.jpg" data-cap="Brazo KUKA con el control portátil"><img src="fotografia/img/kr6-1.jpg" alt="Brazo KUKA con el control portátil" loading="lazy"></button><button data-src="fotografia/img/go2.jpg" data-cap="Perro robot Unitree Go2"><img src="fotografia/img/go2.jpg" alt="Perro robot Unitree Go2" loading="lazy"></button><button data-src="fotografia/img/delta-3.jpg" data-cap="Ventosa del robot Delta"><img src="fotografia/img/delta-3.jpg" alt="Ventosa del robot Delta" loading="lazy"></button><button data-src="fotografia/img/scara.jpg" data-cap="Robot SCARA junto a la faja"><img src="fotografia/img/scara.jpg" alt="Robot SCARA junto a la faja" loading="lazy"></button><button data-src="fotografia/img/cnc.jpg" data-cap="Fresadora CNC grabando una placa"><img src="fotografia/img/cnc.jpg" alt="Fresadora CNC grabando una placa" loading="lazy"></button><button data-src="fotografia/img/kr6-3.jpg" data-cap="Brazo KUKA de perfil"><img src="fotografia/img/kr6-3.jpg" alt="Brazo KUKA de perfil" loading="lazy"></button><button data-src="fotografia/img/robotino.jpg" data-cap="Robot móvil Robotino"><img src="fotografia/img/robotino.jpg" alt="Robot móvil Robotino" loading="lazy"></button><button data-src="fotografia/img/delta-2.jpg" data-cap="Reflejos sobre la mesa de acero"><img src="fotografia/img/delta-2.jpg" alt="Reflejos sobre la mesa de acero" loading="lazy"></button><button data-src="fotografia/img/kr6-4.jpg" data-cap="Pinza sobre el portaherramientas"><img src="fotografia/img/kr6-4.jpg" alt="Pinza sobre el portaherramientas" loading="lazy"></button><button data-src="fotografia/img/prusa.jpg" data-cap="Impresora 3D en su cabina"><img src="fotografia/img/prusa.jpg" alt="Impresora 3D en su cabina" loading="lazy"></button><button data-src="fotografia/img/delta-4.jpg" data-cap="Robot Delta frente a la ventana"><img src="fotografia/img/delta-4.jpg" alt="Robot Delta frente a la ventana" loading="lazy"></button><button data-src="fotografia/img/kr6-5.jpg" data-cap="Pinza tomando la herramienta"><img src="fotografia/img/kr6-5.jpg" alt="Pinza tomando la herramienta" loading="lazy"></button></div>
+  <h4 class="sub">Publicado: Catálogo de Robots Vanguard UPC 2026</h4>
+  <div class="cat"><button data-src="fotografia/img/cat-1.jpg" data-cap="Catálogo · Portada"><img src="fotografia/img/cat-1.jpg" alt="Catálogo de Robots Vanguard UPC, Portada" loading="lazy"><span>Portada</span></button><button data-src="fotografia/img/cat-2.jpg" data-cap="Catálogo · NAO V6"><img src="fotografia/img/cat-2.jpg" alt="Catálogo de Robots Vanguard UPC, NAO V6" loading="lazy"><span>NAO V6</span></button><button data-src="fotografia/img/cat-3.jpg" data-cap="Catálogo · KUKA KR 60"><img src="fotografia/img/cat-3.jpg" alt="Catálogo de Robots Vanguard UPC, KUKA KR 60" loading="lazy"><span>KUKA KR 60</span></button><button data-src="fotografia/img/cat-4.jpg" data-cap="Catálogo · Robotino"><img src="fotografia/img/cat-4.jpg" alt="Catálogo de Robots Vanguard UPC, Robotino" loading="lazy"><span>Robotino</span></button><button data-src="fotografia/img/cat-5.jpg" data-cap="Catálogo · CNC"><img src="fotografia/img/cat-5.jpg" alt="Catálogo de Robots Vanguard UPC, CNC" loading="lazy"><span>CNC</span></button><button data-src="fotografia/img/cat-6.jpg" data-cap="Catálogo · Prusa MK4S"><img src="fotografia/img/cat-6.jpg" alt="Catálogo de Robots Vanguard UPC, Prusa MK4S" loading="lazy"><span>Prusa MK4S</span></button><button data-src="fotografia/img/cat-7.jpg" data-cap="Catálogo · KUKA KR 6"><img src="fotografia/img/cat-7.jpg" alt="Catálogo de Robots Vanguard UPC, KUKA KR 6" loading="lazy"><span>KUKA KR 6</span></button><button data-src="fotografia/img/cat-8.jpg" data-cap="Catálogo · Unitree Go2"><img src="fotografia/img/cat-8.jpg" alt="Catálogo de Robots Vanguard UPC, Unitree Go2" loading="lazy"><span>Unitree Go2</span></button><button data-src="fotografia/img/cat-9.jpg" data-cap="Catálogo · Robot Delta"><img src="fotografia/img/cat-9.jpg" alt="Catálogo de Robots Vanguard UPC, Robot Delta" loading="lazy"><span>Robot Delta</span></button><button data-src="fotografia/img/cat-10.jpg" data-cap="Catálogo · Unitree G1"><img src="fotografia/img/cat-10.jpg" alt="Catálogo de Robots Vanguard UPC, Unitree G1" loading="lazy"><span>Unitree G1</span></button><button data-src="fotografia/img/cat-11.jpg" data-cap="Catálogo · KUKA KMR iiwa"><img src="fotografia/img/cat-11.jpg" alt="Catálogo de Robots Vanguard UPC, KUKA KMR iiwa" loading="lazy"><span>KUKA KMR iiwa</span></button><button data-src="fotografia/img/cat-12.jpg" data-cap="Catálogo · KUKA SCARA"><img src="fotografia/img/cat-12.jpg" alt="Catálogo de Robots Vanguard UPC, KUKA SCARA" loading="lazy"><span>KUKA SCARA</span></button><button data-src="fotografia/img/nao-post.jpg" data-cap="Publicación de Instagram · Vanguard UPC"><img src="fotografia/img/nao-post.jpg" alt="Publicación de Instagram con dos robots NAO" loading="lazy"><span>Post de Instagram</span></button></div>
+</div></section>
+
+<style>
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
 .tl{display:grid;gap:0}
 .tl article{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding-block:18px;border-top:1px solid var(--line)}
@@ -167,18 +197,6 @@ h4{font-family:var(--d);font-size:22px;font-stretch:90%;margin:0 0 18px;text-tra
 </div></section>
 
 <style>
-.foto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:36px;align-items:center}
-.foto .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.foto .g img{width:100%;aspect-ratio:2/3;object-fit:cover}
-.foto p{color:var(--mut);margin:14px 0 22px;max-width:52ch}
-@media(max-width:860px){.foto{grid-template-columns:1fr}}
-</style>
-<section id="fotografia" style="background:var(--soft)"><div class="w foto">
-  <div><h2>Fotografía</h2><p>También fotografío. Con una Sony α7C II documento los robots y máquinas del laboratorio para Vanguard UPC y cubro eventos.</p><a class="btn p" href="fotografia/">Ver portafolio fotográfico</a></div>
-  <div class="g"><img src="img/nao.jpg" alt="Robot humanoide NAO" loading="lazy"><img src="img/delta.jpg" alt="Robot Delta" loading="lazy"><img src="img/kr60.jpg" alt="Brazo industrial KUKA" loading="lazy"></div>
-</div></section>
-
-<style>
 #contacto h2 span{color:var(--red)}
 .ct{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:32px}
 .ct div{padding:18px;border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
@@ -203,5 +221,17 @@ footer{padding-block:28px;font-size:13px;color:var(--mut);border-top:1px solid v
 </div></section>
 <footer><div class="w">Elix Alberto Maza Encinas · Lima, Perú · 2026</div></footer>
 
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Visor de fotos"><button class="x" id="lbx" type="button">Cerrar ✕</button><img id="lbi" alt=""><div class="bar"><span id="lbc"></span><span><button id="lbp" type="button">← Anterior</button> <button id="lbn" type="button">Siguiente →</button></span></div></div>
+<script>
+{
+const it=[...document.querySelectorAll('button[data-src]')],lb=document.getElementById('lb'),im=document.getElementById('lbi'),cp=document.getElementById('lbc');let i=0,last=null;
+const show=n=>{i=(n+it.length)%it.length;im.src=it[i].dataset.src;im.alt=it[i].querySelector('img').alt;cp.textContent=it[i].dataset.cap+' · '+(i+1)+' / '+it.length};
+const close=()=>{lb.hidden=true;document.body.style.overflow='';last&&last.focus()};
+it.forEach((b,n)=>b.addEventListener('click',()=>{last=b;show(n);lb.hidden=false;document.body.style.overflow='hidden';document.getElementById('lbx').focus()}));
+document.getElementById('lbx').onclick=close;document.getElementById('lbp').onclick=()=>show(i-1);document.getElementById('lbn').onclick=()=>show(i+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+}
+</script>
 </body>
 </html>
