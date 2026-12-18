@@ -17,7 +17,12 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
-.w{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+/* Ancho fluido: el contenido usa el ancho del navegador y se adapta a su forma */
+:root{--max:min(1240px,100%);--gut:clamp(16px,4vw,48px)}
+@media (min-width:1400px){:root{--max:min(1440px,90vw)}}
+@media (min-width:1900px){:root{--max:min(1760px,88vw);--gut:clamp(48px,3vw,72px)}}
+@media (min-aspect-ratio:21/9){:root{--max:min(1880px,84vw)}}
+.w{width:100%;max-width:calc(var(--max) + var(--gut)*2);margin:0 auto;padding-inline:max(var(--gut),env(safe-area-inset-left,0px)) max(var(--gut),env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:var(--d);margin:0;line-height:1.05;text-wrap:balance}
 h2{font-size:clamp(32px,5vw,52px);font-weight:800;font-stretch:75%;text-transform:uppercase}
 p{margin:0}a{color:inherit}img{display:block;max-width:100%}
@@ -50,7 +55,7 @@ nav a{text-decoration:none;font-size:14px;color:var(--mut);white-space:nowrap;di
 .hero h1 span{display:block;color:var(--red)}
 .role{font-family:var(--d);font-stretch:105%;font-size:clamp(18px,2vw,22px);font-weight:500;margin:22px 0 14px}
 .lead{color:var(--mut);max-width:58ch}
-.cargos{display:grid;gap:10px;margin-top:28px}
+.cargos{display:grid;gap:10px;margin-top:28px;max-width:720px}
 .cargos div{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;padding:14px 16px;background:var(--soft)}
 .cargos strong::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);margin-right:10px;vertical-align:middle}
 .cargos strong{font-family:var(--d);font-stretch:90%;font-size:19px}
@@ -58,13 +63,14 @@ nav a{text-decoration:none;font-size:14px;color:var(--mut);white-space:nowrap;di
 .hero figure{margin:0;position:relative;animation:rise 600ms var(--ease-out) both 180ms}
 .hero>div>*{animation:rise 500ms var(--ease-out) both}
 .hero>div>*:nth-child(2){animation-delay:60ms}.hero>div>*:nth-child(3){animation-delay:120ms}.hero>div>*:nth-child(4){animation-delay:180ms}.hero>div>*:nth-child(n+5){animation-delay:240ms}
-.hero figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.hero figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;max-height:calc(100svh - 140px)}
 .hero figcaption{font-size:13px;color:var(--mut);margin-top:8px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--ink);transition:transform 160ms var(--ease-out)}
 .btn:active{transform:scale(.97)}
 .btn.p{background:var(--red);border-color:var(--red);color:#fff}
-@media(max-width:860px){.hero{grid-template-columns:1fr;gap:28px}.hero figure{order:-1}.hero figure img{aspect-ratio:3/2}}
+@media(max-width:860px),(max-aspect-ratio:4/5){.hero{grid-template-columns:1fr;gap:28px}.hero figure{order:-1}.hero figure img{aspect-ratio:3/2;max-height:55svh}}
+@media(min-aspect-ratio:2/1) and (min-width:861px){.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}}
 </style>
 <header class="w hero">
   <div>
@@ -78,7 +84,7 @@ nav a{text-decoration:none;font-size:14px;color:var(--mut);white-space:nowrap;di
     </div>
     <div class="btns"><a class="btn p" href="#contacto">Contactar</a><a class="btn" href="https://www.linkedin.com/in/elix-alberto-maza-encinas/">LinkedIn</a></div>
   </div>
-  <figure><img src="img/kuka.jpg" width="1600" height="1066" alt="Brazo robótico KUKA en el laboratorio de la UPC" style="aspect-ratio:4/5"><figcaption>Laboratorio de robótica UPC · fotografía propia</figcaption></figure>
+  <figure><img src="img/kuka.jpg" width="1600" height="1066" alt="Brazo robótico KUKA en el laboratorio de la UPC"><figcaption>Laboratorio de robótica UPC · fotografía propia</figcaption></figure>
 </header>
 
 <style>
@@ -97,12 +103,12 @@ nav a{text-decoration:none;font-size:14px;color:var(--mut);white-space:nowrap;di
 </div></div>
 
 <style>
-.lid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.lid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px clamp(20px,2vw,36px)}
 .lid article{display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:3px solid var(--ink)}
 .lid h3{font-size:24px;font-stretch:85%;font-weight:700}
 .lid .org{font-size:14px;color:var(--red);font-weight:600}
 .lid ul{margin:4px 0 0;padding-left:18px;color:var(--mut);display:grid;gap:6px}
-@media(max-width:900px){.lid{grid-template-columns:1fr}}
+
 </style>
 <section id="liderazgo"><div class="w">
   <div class="head"><h2>Liderazgo</h2><p>Organizo, coordino y enseño. En cada grupo asumo la parte que hace avanzar al equipo: eventos, recursos, cursos y comunicación.</p></div>
@@ -120,7 +126,7 @@ nav a{text-decoration:none;font-size:14px;color:var(--mut);white-space:nowrap;di
 </div></section>
 
 <style>
-.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
 .proj article{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);background:var(--soft)}
 .proj img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
 .proj div{padding:22px;display:flex;flex-direction:column;gap:8px}
@@ -128,7 +134,7 @@ nav a{text-decoration:none;font-size:14px;color:var(--mut);white-space:nowrap;di
 .proj p{color:var(--mut);font-size:15px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
 .tags span{font-size:13px;padding:3px 8px;border:1px solid var(--line);background:var(--bg)}
-@media(max-width:900px){.proj{grid-template-columns:1fr}}
+
 @media(max-width:480px){.proj article{grid-template-columns:1fr}.proj img{aspect-ratio:3/2}}
 </style>
 <section id="proyectos"><div class="w">
@@ -145,7 +151,7 @@ nav a{text-decoration:none;font-size:14px;color:var(--mut);white-space:nowrap;di
 .kit{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .kit span{padding:7px 12px;background:var(--soft);font-size:14px}
 .kit b{font-family:var(--d);font-stretch:90%}
-.mas{columns:4 220px;column-gap:10px}
+.mas{columns:auto clamp(180px,18vw,280px);column-gap:10px}
 .mas button,.cat button{all:unset;cursor:zoom-in;display:block}
 .mas button{margin-bottom:10px;break-inside:avoid;overflow:hidden}
 .mas img{width:100%;height:auto;transition:transform 250ms var(--ease-out)}
@@ -205,14 +211,14 @@ nav a{text-decoration:none;font-size:14px;color:var(--mut);white-space:nowrap;di
 
 <style>
 #contacto h2 span{color:var(--red)}
-.ct{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:32px}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:32px}
 .ct div{padding:18px;border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
 .ct small{font-size:13px;color:var(--mut)}
 .ct a{font-family:var(--d);font-stretch:90%;font-size:18px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
 @media (hover:hover) and (pointer:fine){.ct a:hover{color:var(--red)}}
 footer{padding-block:28px;font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
-@media(max-width:1000px){.ct{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.ct{grid-template-columns:1fr}}
+
+
 </style>
 <section id="contacto"><div class="w">
   <p class="k">Contacto</p>
