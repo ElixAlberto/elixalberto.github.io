@@ -162,7 +162,10 @@ nav a{text-decoration:none;font-size:14px;color:var(--mut);white-space:nowrap;di
 @media(max-width:760px){.fxg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .fxh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:end;margin-bottom:20px}.fxh .hx{margin:0}.fxh p{color:var(--mut);max-width:60ch}
 @media(max-width:760px){.fxh{grid-template-columns:1fr}}
-.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.proj article:last-child{grid-column:1/-1;grid-template-columns:minmax(0,.4fr) minmax(0,1.6fr)}
+.proj article:last-child img{aspect-ratio:1}
+@media(max-width:900px){.proj{grid-template-columns:1fr}.proj article:last-child{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
 .proj article{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);background:var(--soft)}
 .proj img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
 .proj article>div{padding:22px;display:flex;flex-direction:column;gap:8px}
@@ -176,8 +179,8 @@ nav a{text-decoration:none;font-size:14px;color:var(--mut);white-space:nowrap;di
 <section id="proyectos"><div class="w">
   <div class="head"><h2>Proyectos</h2><p>Del diseño en computadora a la placa fabricada: circuitos, robots y publicaciones hechos con mis manos y mi equipo.</p></div>
   <div class="proj">
-    <article><img src="img/fx-diseno.jpg" alt="Diseño de una PCB con ESP32 y conectores de motor" loading="lazy"><div><h3>Controlador de motor paso a paso</h3><p>PCB propia con ESP32 y driver TB6600, que se activa con la señal de 24 V de un robot KUKA.</p><div class="tags"><span>PCB</span><span>ESP32</span><span>KUKA</span></div></div></article>
-    <article><img src="img/fx-ensamblada.jpg" alt="Placa propia con ESP32 y driver de motores ensamblada" loading="lazy"><div><h3>Robot minisumo y Placa FALABS</h3><p>Minisumo autónomo diseñado en Fusion 360, con PCB propias diseñadas en EasyEDA y fabricadas en JLCPCB.</p><div class="tags"><span>Fusion 360</span><span>EasyEDA</span><span>Competencia</span></div></div></article>
+    <article><img src="img/fx-ensamblada.jpg" alt="Placa propia con ESP32 y driver de motores DC ensamblada" loading="lazy"><div><h3>Placa para minisumo y controladora de motores DC</h3><p>Placa propia con ESP32 para robot minisumo y control de motores DC, diseñada en EasyEDA y fabricada en JLCPCB.</p><div class="tags"><span>ESP32</span><span>Motores DC</span><span>EasyEDA</span></div></div></article>
+    
     <article><img src="img/catalogo.jpg" alt="Portada del Catálogo de Robots Vanguard UPC 2026" loading="lazy"><div><h3>Catálogo de Robots Vanguard UPC 2026</h3><p>Revista con los 11 equipos del laboratorio, con fotografía y edición propias, pensada para impulsar un convenio con la PUCP.</p><div class="tags"><span>Fotografía</span><span>Diseño editorial</span></div></div></article>
     <article><img src="img/fx-marca.jpg" alt="Logo de Flux Avi Labs sobre una textura de circuito" loading="lazy"><div><h3>Flux Avi Labs</h3><p>Mi emprendimiento de electrónica y fabricación técnica: diseño y fabrico placas PCB propias, kits con instrucciones de armado, piezas impresas en 3D a medida e ingeniería inversa.</p><div class="tags"><span>PCB</span><span>Kits</span><span>Emprendimiento</span></div></div></article>
   </div>
