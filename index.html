@@ -126,10 +126,13 @@ nav a{text-decoration:none;font-size:14px;color:var(--mut);white-space:nowrap;di
 </div></section>
 
 <style>
+.fx{margin-top:56px}
+.fxh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:end;margin-bottom:20px}.fxh .hx{margin:0}.fxh p{color:var(--mut);max-width:60ch}
+@media(max-width:760px){.fxh{grid-template-columns:1fr}}
 .proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
 .proj article{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);background:var(--soft)}
 .proj img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
-.proj div{padding:22px;display:flex;flex-direction:column;gap:8px}
+.proj article>div{padding:22px;display:flex;flex-direction:column;gap:8px}
 .proj h3{font-size:22px;font-stretch:88%;font-weight:700}
 .proj p{color:var(--mut);font-size:15px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
@@ -140,10 +143,15 @@ nav a{text-decoration:none;font-size:14px;color:var(--mut);white-space:nowrap;di
 <section id="proyectos"><div class="w">
   <div class="head"><h2>Proyectos</h2><p>Del diseño en computadora a la placa fabricada: circuitos, robots y publicaciones hechos con mis manos y mi equipo.</p></div>
   <div class="proj">
-    <article><img src="img/kr60.jpg" alt="Brazo industrial KUKA" loading="lazy"><div><h3>Controlador de motor paso a paso</h3><p>PCB propia con ESP32 y driver TB6600, que se activa con la señal de 24 V de un robot KUKA.</p><div class="tags"><span>PCB</span><span>ESP32</span><span>KUKA</span></div></div></article>
-    <article><img src="img/cnc.jpg" alt="Fresadora CNC grabando una placa" loading="lazy"><div><h3>Robot minisumo y Placa FALABS</h3><p>Minisumo autónomo diseñado en Fusion 360, con PCB propias diseñadas en EasyEDA y fabricadas en JLCPCB.</p><div class="tags"><span>Fusion 360</span><span>EasyEDA</span><span>Competencia</span></div></div></article>
+    <article><img src="img/pcb-diseno.jpg" alt="Diseño de una PCB con ESP32 y conectores de motor" loading="lazy"><div><h3>Controlador de motor paso a paso</h3><p>PCB propia con ESP32 y driver TB6600, que se activa con la señal de 24 V de un robot KUKA.</p><div class="tags"><span>PCB</span><span>ESP32</span><span>KUKA</span></div></div></article>
+    <article><img src="img/pcb-esp32.jpg" alt="Placa propia con ESP32 y driver de motores ensamblada" loading="lazy"><div><h3>Robot minisumo y Placa FALABS</h3><p>Minisumo autónomo diseñado en Fusion 360, con PCB propias diseñadas en EasyEDA y fabricadas en JLCPCB.</p><div class="tags"><span>Fusion 360</span><span>EasyEDA</span><span>Competencia</span></div></div></article>
     <article><img src="img/catalogo.jpg" alt="Portada del Catálogo de Robots Vanguard UPC 2026" loading="lazy"><div><h3>Catálogo de Robots Vanguard UPC 2026</h3><p>Revista con los 11 equipos del laboratorio, con fotografía y edición propias, pensada para impulsar un convenio con la PUCP.</p><div class="tags"><span>Fotografía</span><span>Diseño editorial</span></div></div></article>
-    <article><img src="img/prusa.jpg" alt="Impresora 3D Prusa" loading="lazy"><div><h3>Flux Avi Labs</h3><p>Emprendimiento propio de impresión 3D, electrónica y fabricación técnica: piezas a medida, ingeniería inversa y kits con PCB propias.</p><div class="tags"><span>Impresión 3D</span><span>Emprendimiento</span></div></div></article>
+    <article><img src="img/pcb-fx-cas.jpg" alt="PCB verde con el logo de Flux Avi Labs" loading="lazy"><div><h3>Flux Avi Labs</h3><p>Mi emprendimiento de electrónica y fabricación técnica: diseño y fabrico placas PCB propias, kits con instrucciones de armado, piezas impresas en 3D a medida e ingeniería inversa.</p><div class="tags"><span>PCB</span><span>Kits</span><span>Emprendimiento</span></div></div></article>
+  </div>
+
+  <div class="fx">
+    <div class="fxh"><h3 class="hx">Flux Avi Labs · Fabricación propia</h3><p>Placas que diseñé y fabriqué para mi emprendimiento, del diseño al prototipo y a la PCB terminada con mi logo. Toque una foto para verla completa.</p></div>
+    <div class="mas"><button data-src="img/pcb-esp32.jpg" data-cap="Flux Avi Labs · Placa propia con ESP32 y driver de motores"><img src="img/pcb-esp32.jpg" alt="Placa propia con ESP32 y driver de motores" loading="lazy"></button><button data-src="img/pcb-fx-cas.jpg" data-cap="Flux Avi Labs · PCB con logos de Flux Avi Labs y CAS"><img src="img/pcb-fx-cas.jpg" alt="PCB con logos de Flux Avi Labs y CAS" loading="lazy"></button><button data-src="img/pcb-componentes.jpg" data-cap="Flux Avi Labs · Placa lista para soldar componentes"><img src="img/pcb-componentes.jpg" alt="Placa lista para soldar componentes" loading="lazy"></button><button data-src="img/pcb-diseno.jpg" data-cap="Flux Avi Labs · Diseño de la placa en software"><img src="img/pcb-diseno.jpg" alt="Diseño de la placa en software" loading="lazy"></button><button data-src="img/pcb-ensamblada.jpg" data-cap="Flux Avi Labs · Placa ensamblada con resistencias y pulsadores"><img src="img/pcb-ensamblada.jpg" alt="Placa ensamblada con resistencias y pulsadores" loading="lazy"></button><button data-src="img/pcb-logos.jpg" data-cap="Flux Avi Labs · PCB fabricada con logo de Flux Avi Labs"><img src="img/pcb-logos.jpg" alt="PCB fabricada con logo de Flux Avi Labs" loading="lazy"></button><button data-src="img/pcb-reverso.jpg" data-cap="Flux Avi Labs · Reverso de la placa con logos"><img src="img/pcb-reverso.jpg" alt="Reverso de la placa con logos" loading="lazy"></button><button data-src="img/prototipo-pruebas.jpg" data-cap="Flux Avi Labs · Prototipo en placa perforada durante pruebas"><img src="img/prototipo-pruebas.jpg" alt="Prototipo en placa perforada durante pruebas" loading="lazy"></button><button data-src="img/prototipo-placa.jpg" data-cap="Flux Avi Labs · Prototipo con circuito integrado y componentes"><img src="img/prototipo-placa.jpg" alt="Prototipo con circuito integrado y componentes" loading="lazy"></button></div>
   </div>
 </div></section>
 
